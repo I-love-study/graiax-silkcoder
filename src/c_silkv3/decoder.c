@@ -155,6 +155,7 @@ PyObject *decode_silk(PyObject *self, PyObject *args, PyObject *keyword_args) {
         ret = SKP_Silk_SDK_Decode(psDec, &DecControl, 0, payloadToDec, nBytes,
                                   outPtr, &len);
         if (ret) {
+          Py_BLOCK_THREADS;
           PyErr_Format(PyExc_RuntimeError, "Decode failed");
           return NULL;
         }
@@ -177,6 +178,7 @@ PyObject *decode_silk(PyObject *self, PyObject *args, PyObject *keyword_args) {
         ret = SKP_Silk_SDK_Decode(psDec, &DecControl, 1, payloadToDec, nBytes,
                                   outPtr, &len);
         if (ret) {
+          Py_BLOCK_THREADS;
           PyErr_Format(PyExc_RuntimeError, "Decode failed");
           return NULL;
         }
@@ -198,6 +200,7 @@ PyObject *decode_silk(PyObject *self, PyObject *args, PyObject *keyword_args) {
     }
     /* Check if the received totBytes is valid */
     if (totBytes < 0 || totBytes > sizeof(payload)) {
+      Py_BLOCK_THREADS;
       PyErr_Format(PyExc_RuntimeError, "Decode failed");
       return NULL;
     }
@@ -248,6 +251,7 @@ PyObject *decode_silk(PyObject *self, PyObject *args, PyObject *keyword_args) {
         ret = SKP_Silk_SDK_Decode(psDec, &DecControl, 0, payloadToDec, nBytes,
                                   outPtr, &len);
         if (ret) {
+          Py_BLOCK_THREADS;
           PyErr_Format(PyExc_RuntimeError, "Decode failed");
           return NULL;
         }
@@ -271,6 +275,7 @@ PyObject *decode_silk(PyObject *self, PyObject *args, PyObject *keyword_args) {
         ret = SKP_Silk_SDK_Decode(psDec, &DecControl, 1, payloadToDec, nBytes,
                                   outPtr, &len);
         if (ret) {
+          Py_BLOCK_THREADS;
           PyErr_Format(PyExc_RuntimeError, "Decode failed");
           return NULL;
         }
@@ -293,6 +298,7 @@ PyObject *decode_silk(PyObject *self, PyObject *args, PyObject *keyword_args) {
 
     /* Check if the received totBytes is valid */
     if (totBytes < 0 || totBytes > sizeof(payload)) {
+      Py_BLOCK_THREADS;
       PyErr_Format(PyExc_RuntimeError, "Decode failed");
       return NULL;
     }
